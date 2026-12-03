@@ -206,10 +206,13 @@ class tester {
         this.data_point_markers_clear();
         // The AdvancedMarkerElement uses LatLngLiteral for position,
         // so create a LatLng object from it ...
-        let p = new google.maps.LatLng(evt.tile.marker.position);
-        // Build cluster marker (tile) info ...
+        s = '<b>Cluster marker clicked</b>';
+        if (evt.tile.marker) {
+            let p = new google.maps.LatLng(evt.tile.marker.position);
+            s += ', at lat,lon: ' + p.toString();
+        }
+        // Show cluster marker (tile) info ...
         // IMPORTANT - do this first before we "zoom in" on the cluster.
-        s = '<b>Cluster marker clicked</b>, at lat,lon: ' + p.toString();
         s += '<ul>';
         s += '<li>Zoom level: ' + z.toString() + '</li>';
         s += '<li>Tile index: ' + evt.tile.idx + '</li>';
@@ -281,7 +284,7 @@ class tester {
             map: this.map,
             position: dp_latlon,
             title: 'Data Key: ' + data_key_str,
-            gmpClickable: false,
+            gmpClickable: true,
             zIndex: 1000
         };
         return new google.maps.marker.AdvancedMarkerElement(marker_opts);
